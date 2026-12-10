@@ -1,0 +1,29 @@
+# Секреты и локальные данные (§2.2 стандарта оформления репозиториев)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+
+# Зависимости, кэши, артефакты сборки
+node_modules/
+venv/
+.venv/
+.pytest_cache/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.tgz
+
+# Дампы баз данных
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+
+# Локальное
+.DS_Store

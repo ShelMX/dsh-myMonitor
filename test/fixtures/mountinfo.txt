@@ -1,0 +1,11 @@
+21 25 0:21 / / rw - ext4 /dev/sda1 rw,relatime
+22 21 0:22 / /home rw - ext4 /dev/sdb1 rw,relatime
+23 21 0:23 / /mnt/data rw - ext4 /dev/sdc1 rw,relatime
+24 21 0:24 / /dev/shm rw - tmpfs tmpfs rw
+25 21 0:5 / /proc rw - proc proc rw
+26 21 0:6 / /sys rw - sysfs sysfs rw
+27 21 0:7 /var/lib/docker/overlay2/abc/merged /var/lib/docker/overlay2/abc/merged rw - overlay overlay rw
+28 21 0:8 /sys/fs/cgroup /sys/fs/cgroup rw - cgroup2 cgroup rw,nsdelegate
+29 21 259:0 / /mnt/dup rw - ext4 /dev/sdb1 rw,relatime
+30 21 259:0 / /mnt/dup rw - ext4 /dev/sdb1 rw,relatime
+31 21 0:9 / /dev/pts rw - devpts devpts rw

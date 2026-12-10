@@ -1,0 +1,36 @@
+name: version-tag
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: версия манифеста ↔ тег ↔ CHANGELOG
+        run: |
+          version=$(node -p "require('./package.json').version")
+          # [Unreleased] обязан существовать всегда (стандарт §8.6, п. 4)
+          grep -q "^## \[Unreleased\]" CHANGELOG.md || {
+            echo "::error::нет раздела [Unreleased] в CHANGELOG.md"; exit 1; }
+          # Пред-релизное состояние: тегов нет вовсе — проверки тега пропускаем
+          # с пометкой (иначе CI красный до первой приёмки владельцем).
+          if [ -z "$(git tag -l 'v*')" ]; then
+            echo "::notice::в репозитории пока нет тегов (пред-релизное состояние): проверки тега пропущены"
+            exit 0
+          fi
+          git rev-parse -q --verify "refs/tags/v$version" >/dev/null || {
+            echo "::error::нет тега v$version"; exit 1; }
+          git show "v$version:package.json" | grep -q "\"version\": \"$version\"" || {
+            echo "::error::в теге v$version другая версия манифеста"; exit 1; }
+          grep -q "^## \[$version\]" CHANGELOG.md || {
+            echo "::error::нет раздела ## [$version] в CHANGELOG.md"; exit 1; }
+          awk -v v="$version" '$0 ~ "^## \\["v"\\]" {f=1} f && /^Номер: (patch|minor|major) — / {ok=1; exit} END {exit ok?0:1}' CHANGELOG.md || {
+            echo "::error::в разделе выпуска нет строки 'Номер: …'"; exit 1; }

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "System monitor rings",
+    "description": "Shows VRAM, RAM, CPU and disk fill rings below the composer; click a ring for details."
+  }
+}

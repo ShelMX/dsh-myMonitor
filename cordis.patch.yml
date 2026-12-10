@@ -1,0 +1,13 @@
+- insert:
+    - id: dsh-my-monitor
+      name: '@local/dsh-my-monitor'
+      config:
+        intervalMs: 1000
+        coreBusyThresholdPct: 50
+        diskRefreshMs: 30000
+        excludeFilesystems: []
+        metrics:
+          cpu: true
+          ram: true
+          vram: true
+          disk: true
